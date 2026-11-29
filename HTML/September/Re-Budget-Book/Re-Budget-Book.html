@@ -105,7 +105,7 @@
                 
                     <div class="input-subcategory">
                         <p>금액: </p>
-                        <input class="amount-input" type="number" placeholder="금액">
+                        <input class="amount-input" type="number" min="0" step="1" placeholder="금액">
                     </div>
 
                     <div class="input-subcategory">
@@ -204,9 +204,9 @@
 
                 <div>
                     <label>최저값: </label>
-                    <input class="min-amount-input-filter" type="number" placeholder="금액">
+                    <input class="min-amount-input-filter" type="text" inputmode="numeric" placeholder="금액">
                     <label>최대값: </label>
-                    <input class="max-amount-input-filter" type="number" placeholder="금액">
+                    <input class="max-amount-input-filter" type="text" inputmode="numeric" placeholder="금액">
                 </div>
 
                 <label>종류: </label>
