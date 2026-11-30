@@ -398,7 +398,8 @@ summaryCategoryPrevMonthLoadBtn.addEventListener("click", () => {
     //현재 월에 예산 객체가 없다면 생성.
     if(!summaryCategoryBudgets[monthKey]) summaryCategoryBudgets[monthKey] = {};
 
-    const budgetCount = Object.keys(summaryCategoryBudgets).length;
+    const budgetCount = Object.values(summaryCategoryBudgets[monthKey] ?? {})
+                                .reduce((total, categories) => total + Object.keys(categories).length, 0);
     let loadedCount = 0;
 
     //전월 수입, 지출 순회
@@ -731,7 +732,7 @@ utilitySelectCopyBtn.addEventListener("click", () => {
         const newTransactions = copyTargetTransactions.map(transaction => {
             return {
                 ...transaction,
-                id: crypto.randomUUID(),
+                id: Date.now(),
                 date: newDateSelect.value,
                 createdAt: Date.now(),
                 updatedAt: Date.now()
@@ -1236,6 +1237,15 @@ function copyTransaction(targetTransaction) {
         createdAt: now,
         updatedAt: now
     };
+
+    //반복 거래 발생내역의 원본 참조 정보 제거
+    delete copiedTransaction.isRecurringOccurrence;
+    delete copiedTransaction.originalTransactionId;
+    delete copiedTransaction.originalOccurrenceDate;
+
+    //기존 반복 거래의 예외 처리 내역 초기화
+    delete copiedTransaction.occurrenceOverrides;
+    delete copiedTransaction.excludedDates;
 
     transactions.push(copiedTransaction);
 
