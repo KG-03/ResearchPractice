@@ -56,33 +56,26 @@ public class App {
             System.out.println("장비 종류: " + assetType.get(i));
             
             //연도
-            String purchaseYearString;
-            if(purchaseYear[i] >= 2025) purchaseYearString = "최신 장비";
-            else if(purchaseYear[i] >= 2023) purchaseYearString = "일반 장비";
-            else purchaseYearString = "구형 장비";
-            
+            String purchaseYearString = checkPurchaseYear(purchaseYear[i]);
+
             System.out.println("구매 연도: " + purchaseYear[i]);
             System.out.println("장비 상태: " + purchaseYearString);
 
             //가격
-            String assetPriceString;
-            if(assetPrice[i] >= 2000000) assetPriceString = "고급형";
-            else if (assetPrice[i] >= 1000000) assetPriceString = "일반형";
-            else assetPriceString = "보급형";
+            String assetPriceString = checkAssetPriceType(assetPrice[i]);
+            double totalPrice = assetPrice[i] + discountPrice[i];
+            double halfPrice = assetPrice[i] / 2;
+            double remainderPrice = assetPrice[i] % 7;
+            boolean isExpensive = assetPrice[i] >= 1000000;
 
             System.out.println("장비 가격: " + assetPrice[i]);
             System.out.println("할인된 가격: " + (assetPrice[i] - discountPrice[i]));
             System.out.println("장비 등급: " + assetPriceString);
 
-            double totalPrice = assetPrice[i] + discountPrice[i];
-            double halfPrice = assetPrice[i] / 2;
-            double remainderPrice = assetPrice[i] % 7;
-
             System.out.println("두 금액의 합: " + totalPrice);
             System.out.println("가격의 절반: " + halfPrice);
             System.out.println("7로 나눈 나머지: " + remainderPrice);
-
-            boolean isExpensive = assetPrice[i] >= 1000000;        
+ 
             System.out.println("비쌈 여부: " + isExpensive);
 
             //연도 및 가격
@@ -106,11 +99,7 @@ public class App {
             if(purchaseYear[i] >= 2023 && isAvailable[i]) assetState = "정상 장비";
             else assetState = "점검 필요";
 
-            String assetPriceState;
-            if(assetPrice[i] >= 2000000) assetPriceState = "고가 장비";
-            else if(assetPrice[i] > 500000) assetPriceState = "보통 장비";
-            else assetPriceState = "저가 장비";
-
+            String assetPriceState = checkAssetPrice(assetPrice[i]);
 
             String assetChecked;
             if(purchaseYear[i] < 2023 || !isAvailable[i]) assetChecked = "점검 필요";
@@ -159,9 +148,48 @@ public class App {
             System.out.println(i);
         }
 
+        Asset testDesktop = new Asset("데스크톱", "PC-001", "PC", 2025, 3500000, 15000, true);
+        printAsset(testDesktop);
+
+        Asset testLaptop = new Asset("노트북", "PC-002", "노트북", 2023, 1500000, 10000, true);
+        printAsset(testLaptop);
+
+        testDesktop.setPrice(-5000);
+        System.out.println(testDesktop.getPrice());
+
         scanner.close();
 
         System.out.println("===============");
+    }
+
+    public static String checkPurchaseYear(int year) {
+        if(year >= 2025) return "최신 장비";
+        else if(year >= 2023) return "일반 장비";
+        else return "구형 장비";
+    }
+
+    public static String checkAssetPriceType(double price) {
+        if(price >= 2000000) return "고급형";
+        else if (price >= 1000000) return "일반형";
+        else return "보급형";        
+    }
+
+    public static String checkAssetPrice(double price) {
+    if(price >= 2000000) return "고가 장비";
+    else if(price > 500000) return "보통 장비";
+    else return "저가 장비";    
+    }
+
+    public static void printAsset(Asset asset) {
+        System.out.println("장비 이름: " + asset.getName());
+        System.out.println("자산 관리 번호: " + asset.getCode());
+        System.out.println("장비 종류: " + asset.getType());
+        
+        System.out.println("구매 년도: " + asset.getPurchaseYear());
+        System.out.println("장비 가격: " + asset.getPrice());
+        System.out.println("할인되는 가격: " + asset.getDiscountPrice());
+
+        System.out.println("사용 가능 여부: " + asset.isAvailable());
     }
 }
 
