@@ -157,6 +157,17 @@ public class App {
         testDesktop.setPrice(-5000);
         System.out.println(testDesktop.getPrice());
 
+        Computer desktop = new Computer("데스크톱_2", "PC-003", "PC", 2023, 2500000, 10000, true, "Intel i5", 32, 1000);
+        Printer printer = new Printer("레이저 프린터", "PR-001", "프린터", 2024, 500000, 10000, true, 30, true);
+        
+        desktop.printInfo();
+        desktop.checkAsset();
+
+        System.out.println();
+
+        printer.printInfo();
+        printer.checkAsset();
+
         scanner.close();
 
         System.out.println("===============");
