@@ -24,6 +24,21 @@ public class Asset {
         this.isAvailable = isAvailable;
     }
 
+    //function
+    public void printInfo() {
+        System.out.println("장비 정보 출력");
+
+        System.out.println("[장비 이름] " + name);
+        System.out.println("[관리 번호] " + code);
+        System.out.println("[장비 종류] " + type);
+
+        System.out.println("[구매 년도] " + purchaseYear);
+        System.out.println("[장비 가격] " + price);
+        System.out.println("[할인 금액] " + discountPrice);
+        
+        System.out.println("[사용 가능 여부(true/false)] " + isAvailable);        
+    }
+
     //getter
     public String getName() { return name; }
     public String getCode() { return code; }
