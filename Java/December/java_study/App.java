@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -28,19 +29,51 @@ public class App {
             assetType.add(scanner.nextLine());
 
             System.out.print("구매 연도: ");
-            purchaseYear[i] = scanner.nextInt();
+            while(true) {
+                try {
+                    purchaseYear[i] = scanner.nextInt();
+                    break;
+                } catch(InputMismatchException e) {
+                    System.out.println("[잘못된 입력] 정수로 입력해 주십시오.");
+                    scanner.nextLine();
+                }
+            }
             scanner.nextLine();
 
             System.out.print("장비 가격: ");
-            assetPrice[i] = scanner.nextDouble();
+            while(true) {
+                try {
+                    assetPrice[i] = scanner.nextDouble();
+                    break;
+                } catch(InputMismatchException e) {
+                    System.out.println("[잘못된 입력] 실수로 입력해 주십시오.");
+                    scanner.nextLine();
+                }
+            }
             scanner.nextLine();
             
             System.out.print("할인되는 가격: ");
-            discountPrice[i] = scanner.nextDouble();
+            while(true) {
+                try {
+                    discountPrice[i] = scanner.nextDouble();
+                    break;
+                } catch(InputMismatchException e) {
+                    System.out.println("[잘못된 입력] 실수로 입력해 주십시오.");
+                    scanner.nextLine();
+                }
+            }
             scanner.nextLine();
 
             System.out.print("사용 가능 여부(true/false): ");
-            isAvailable[i] = scanner.nextBoolean();
+            while(true) {
+                try {
+                    isAvailable[i] = scanner.nextBoolean();
+                    break;
+                } catch(InputMismatchException e) {
+                    System.out.println("[잘못된 입력] true/false로 입력해 주십시오.");
+                    scanner.nextLine();
+                }
+            }
             scanner.nextLine();
 
             System.out.println("");
@@ -63,7 +96,7 @@ public class App {
 
             //가격
             String assetPriceString = checkAssetPriceType(assetPrice[i]);
-            double totalPrice = assetPrice[i] + discountPrice[i];
+            double sumPrices = assetPrice[i] + discountPrice[i];
             double halfPrice = assetPrice[i] / 2;
             double remainderPrice = assetPrice[i] % 7;
             boolean isExpensive = assetPrice[i] >= 1000000;
@@ -72,7 +105,7 @@ public class App {
             System.out.println("할인된 가격: " + (assetPrice[i] - discountPrice[i]));
             System.out.println("장비 등급: " + assetPriceString);
 
-            System.out.println("두 금액의 합: " + totalPrice);
+            System.out.println("두 금액의 합: " + sumPrices);
             System.out.println("가격의 절반: " + halfPrice);
             System.out.println("7로 나눈 나머지: " + remainderPrice);
  
@@ -119,13 +152,23 @@ public class App {
         ArrayList<String> assetLabel = new ArrayList<>();
 
         while(n < 3) {
-            System.out.println("[" + (n+1) + "번째 장비 등록]");
-            System.out.print("등록된 장비: ");
-            assetLabel.add(scanner.nextLine());
+            try {
+                System.out.println("[장비 등록 시작]");
+                System.out.println("[" + (n+1) + "번째 장비 등록]");
 
-            System.out.println("등록된 장비: " + assetLabel.get(n));
+                System.out.println("등록할 장비: ");
 
-            n++;
+                assetLabel.add(scanner.nextLine());
+                n++;
+            } catch(InputMismatchException e) {
+                System.out.println("장비 등록 중 오류가 발생했습니다.");
+            } finally {
+                System.out.println("장비 등록 작업을 종료합니다.");
+            }
+        }
+
+        for(int i = 0; i < 3; i++) {
+            System.out.println("등록된 장비: " + assetLabel.get(i));
         }
 
         //ArrayList에서 삭제
@@ -168,7 +211,28 @@ public class App {
         printer.printInfo();
         printer.checkAsset();
 
-        scanner.close();
+        try {
+            int num1 = 1000000;
+            int num2 = 0;
+
+            System.out.println(num1 / num2);
+        } catch(ArithmeticException e) {
+            System.out.println("0으로 나눌 수 없습니다.");
+        }        
+
+        try {
+            checkPrice(100000);
+        } catch (IllegalArgumentException  e) {
+            System.out.println("[오류 발생!]" + e.getMessage());
+        }
+
+        try {
+            checkPrice(-1000);
+        } catch (IllegalArgumentException  e) {
+            System.out.println("[오류 발생!]" + e.getMessage());
+        }
+
+        scanner.close();        
 
         System.out.println("===============");
     }
@@ -201,6 +265,12 @@ public class App {
         System.out.println("할인되는 가격: " + asset.getDiscountPrice());
 
         System.out.println("사용 가능 여부: " + asset.isAvailable());
+    }
+
+    public static void checkPrice(double price) throws IllegalArgumentException {
+        if(price < 0) throw new IllegalArgumentException("가격은 음수일 수 없습니다.");
+
+        System.out.println("가격이 정상입니다.");
     }
 }
 
