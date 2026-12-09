@@ -200,16 +200,16 @@ public class App {
         testDesktop.setPrice(-5000);
         System.out.println(testDesktop.getPrice());
 
-        Computer desktop = new Computer("데스크톱_2", "PC-003", "PC", 2023, 2500000, 10000, true, "Intel i5", 32, 1000);
-        Printer printer = new Printer("레이저 프린터", "PR-001", "프린터", 2024, 500000, 10000, true, 30, true);
+        Computer c_desktop = new Computer("데스크톱_2", "PC-003", "PC", 2023, 2500000, 10000, true, "Intel i5", 32, 1000);
+        Printer p_printer = new Printer("레이저 프린터", "PR-001", "프린터", 2024, 500000, 10000, true, 30, true);
         
-        desktop.printInfo();
-        desktop.checkAsset();
+        c_desktop.printInfo();
+        c_desktop.checkAsset();
 
         System.out.println();
 
-        printer.printInfo();
-        printer.checkAsset();
+        p_printer.printInfo();
+        p_printer.checkAsset();
 
         try {
             int num1 = 1000000;
@@ -231,6 +231,78 @@ public class App {
         } catch (IllegalArgumentException  e) {
             System.out.println("[오류 발생!]" + e.getMessage());
         }
+
+        //위의 내용을 객체 형식으로 변환
+        ArrayList<Asset> assets = new ArrayList<>();
+        Asset desktop_1 = new Asset("데스크톱_1", "PC-001", "PC", 2025, 4500000, 15000, true);
+        Asset desktop_2 = new Asset("데스크톱_2", "PC-002", "PC", 2021, 3900000, 10000, true);
+        Asset desktop_3 = new Asset("데스크톱_3", "PC-003", "PC", 2026, 5900000, 16000, true);
+        assets.add(desktop_1);
+        assets.add(desktop_2);
+        assets.add(desktop_3);
+
+        System.out.println(assets.size());
+
+        for(int i = 0; i < assets.size(); i++) {
+            Asset a = assets.get(i);
+            System.out.println("[이름]:" + a.getName() +", [관리번호]:" + a.getCode() + " [종류]:" + a.getType() + " [가격]:" + a.getPrice());
+        }
+
+        System.out.print("검색할 코드:");
+        String searchCode = scanner.nextLine();
+        String searchResult = "";
+        boolean isFound = false;
+
+        for(int i = 0; i < assets.size(); i++) {
+            Asset a = assets.get(i);
+            if(a.getCode().equals(searchCode)) {
+                isFound = true;
+                searchResult = "[이름]:" + a.getName() +", [관리번호]:" + a.getCode() + " [종류]:" + a.getType() + " [가격]:" + a.getPrice();
+                break;
+            }
+        }
+
+        if(isFound) System.out.println(searchResult);
+        else System.out.println("해당 장비를 찾을 수 없습니다.");
+
+        System.out.print("이름:");
+        String addAssetName = scanner.nextLine();
+        System.out.print("관리번호:");
+        String addAssetCode = scanner.nextLine();
+        System.out.print("종류:");
+        String addAssetType = scanner.nextLine();
+        System.out.print("구매연도:");
+        int addAssetPurchaseYear = scanner.nextInt();
+        scanner.nextLine();
+        System.out.print("가격:");
+        double addAssetPrice = scanner.nextDouble();
+        scanner.nextLine();
+        System.out.print("할인금액:");
+        double addAssetDiscountPrice = scanner.nextDouble();
+        scanner.nextLine();
+        System.out.print("사용가능여부(true/false):");
+        boolean addAssetIsAvailable = scanner.nextBoolean();
+        scanner.nextLine();
+
+        Asset addAsset = new Asset(addAssetName, addAssetCode, addAssetType, addAssetPurchaseYear, addAssetPrice, addAssetDiscountPrice, addAssetIsAvailable);
+        assets.add(addAsset);
+
+        System.out.println(assets.size());
+
+        System.out.print("삭제할 장비의 코드");
+        String deleteAssetCode = scanner.nextLine();
+        boolean isDelete = false;
+        for(int i = 0; i < assets.size(); i++) {
+            Asset a = assets.get(i);
+            if(a.getCode().equals(deleteAssetCode)) {
+                assets.remove(i);
+                isDelete = true;
+                break;
+            }
+        }
+
+        if(isDelete) System.out.println("장비가 삭제되었습니다.");
+        else System.out.println("삭제할 장비를 찾을 수 없습니다.");
 
         scanner.close();        
 
