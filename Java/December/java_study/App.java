@@ -6,254 +6,302 @@ public class App {
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
 
-        ArrayList<String> assetName = new ArrayList<>();
-        ArrayList<String> assetCode = new ArrayList<>();
-        ArrayList<String> assetType = new ArrayList<>();
-        int[] purchaseYear = new int[5];
-        double[] assetPrice = new double[5];
-        double[] discountPrice = new double[5];
-        boolean[] isAvailable = new boolean[5];
+        // ArrayList<String> assetName = new ArrayList<>();
+        // ArrayList<String> assetCode = new ArrayList<>();
+        // ArrayList<String> assetType = new ArrayList<>();
+        // int[] purchaseYear = new int[5];
+        // double[] assetPrice = new double[5];
+        // double[] discountPrice = new double[5];
+        // boolean[] isAvailable = new boolean[5];
 
-        System.out.println("장비 등록을 시작합니다.");
+        // System.out.println("장비 등록을 시작합니다.");
 
-        //입력
-        for(int i = 0; i < 5; i++) {
-            System.out.println("[" + (i+1) + "번째 장비 등록]");
-            System.out.print("장비 이름: ");
-            assetName.add(scanner.nextLine());
+        // //입력
+        // for(int i = 0; i < 5; i++) {
+        //     System.out.println("[" + (i+1) + "번째 장비 등록]");
+        //     System.out.print("장비 이름: ");
+        //     assetName.add(scanner.nextLine());
 
-            System.out.print("자산 관리 번호: ");
-            assetCode.add(scanner.nextLine());
+        //     System.out.print("자산 관리 번호: ");
+        //     assetCode.add(scanner.nextLine());
 
-            System.out.print("장비 종류: ");
-            assetType.add(scanner.nextLine());
+        //     System.out.print("장비 종류: ");
+        //     assetType.add(scanner.nextLine());
 
-            System.out.print("구매 연도: ");
-            while(true) {
-                try {
-                    purchaseYear[i] = scanner.nextInt();
-                    break;
-                } catch(InputMismatchException e) {
-                    System.out.println("[잘못된 입력] 정수로 입력해 주십시오.");
-                    scanner.nextLine();
-                }
-            }
-            scanner.nextLine();
+        //     System.out.print("구매 연도: ");
+        //     while(true) {
+        //         try {
+        //             purchaseYear[i] = scanner.nextInt();
+        //             break;
+        //         } catch(InputMismatchException e) {
+        //             System.out.println("[잘못된 입력] 정수로 입력해 주십시오.");
+        //             scanner.nextLine();
+        //         }
+        //     }
+        //     scanner.nextLine();
 
-            System.out.print("장비 가격: ");
-            while(true) {
-                try {
-                    assetPrice[i] = scanner.nextDouble();
-                    break;
-                } catch(InputMismatchException e) {
-                    System.out.println("[잘못된 입력] 실수로 입력해 주십시오.");
-                    scanner.nextLine();
-                }
-            }
-            scanner.nextLine();
+        //     System.out.print("장비 가격: ");
+        //     while(true) {
+        //         try {
+        //             assetPrice[i] = scanner.nextDouble();
+        //             break;
+        //         } catch(InputMismatchException e) {
+        //             System.out.println("[잘못된 입력] 실수로 입력해 주십시오.");
+        //             scanner.nextLine();
+        //         }
+        //     }
+        //     scanner.nextLine();
             
-            System.out.print("할인되는 가격: ");
-            while(true) {
-                try {
-                    discountPrice[i] = scanner.nextDouble();
-                    break;
-                } catch(InputMismatchException e) {
-                    System.out.println("[잘못된 입력] 실수로 입력해 주십시오.");
-                    scanner.nextLine();
-                }
-            }
-            scanner.nextLine();
+        //     System.out.print("할인되는 가격: ");
+        //     while(true) {
+        //         try {
+        //             discountPrice[i] = scanner.nextDouble();
+        //             break;
+        //         } catch(InputMismatchException e) {
+        //             System.out.println("[잘못된 입력] 실수로 입력해 주십시오.");
+        //             scanner.nextLine();
+        //         }
+        //     }
+        //     scanner.nextLine();
 
-            System.out.print("사용 가능 여부(true/false): ");
-            while(true) {
-                try {
-                    isAvailable[i] = scanner.nextBoolean();
-                    break;
-                } catch(InputMismatchException e) {
-                    System.out.println("[잘못된 입력] true/false로 입력해 주십시오.");
-                    scanner.nextLine();
-                }
-            }
-            scanner.nextLine();
+        //     System.out.print("사용 가능 여부(true/false): ");
+        //     while(true) {
+        //         try {
+        //             isAvailable[i] = scanner.nextBoolean();
+        //             break;
+        //         } catch(InputMismatchException e) {
+        //             System.out.println("[잘못된 입력] true/false로 입력해 주십시오.");
+        //             scanner.nextLine();
+        //         }
+        //     }
+        //     scanner.nextLine();
 
-            System.out.println("");
-        }
+        //     System.out.println("");
+        // }
 
-        //출력
-        for(int i = 0; i < 5; i++) {
-            System.out.println("[" + (i+1) + "번째 장비 출력]");
+        // //출력
+        // for(int i = 0; i < 5; i++) {
+        //     System.out.println("[" + (i+1) + "번째 장비 출력]");
 
-            //기본 정보
-            System.out.println("등록된 장비: " + assetName.get(i));        
-            System.out.println("자산 관리 번호: " + assetCode.get(i));
-            System.out.println("장비 종류: " + assetType.get(i));
+        //     //기본 정보
+        //     System.out.println("등록된 장비: " + assetName.get(i));        
+        //     System.out.println("자산 관리 번호: " + assetCode.get(i));
+        //     System.out.println("장비 종류: " + assetType.get(i));
             
-            //연도
-            String purchaseYearString = checkPurchaseYear(purchaseYear[i]);
+        //     //연도
+        //     String purchaseYearString = checkPurchaseYear(purchaseYear[i]);
 
-            System.out.println("구매 연도: " + purchaseYear[i]);
-            System.out.println("장비 상태: " + purchaseYearString);
+        //     System.out.println("구매 연도: " + purchaseYear[i]);
+        //     System.out.println("장비 상태: " + purchaseYearString);
 
-            //가격
-            String assetPriceString = checkAssetPriceType(assetPrice[i]);
-            double sumPrices = assetPrice[i] + discountPrice[i];
-            double halfPrice = assetPrice[i] / 2;
-            double remainderPrice = assetPrice[i] % 7;
-            boolean isExpensive = assetPrice[i] >= 1000000;
+        //     //가격
+        //     String assetPriceString = checkAssetPriceType(assetPrice[i]);
+        //     double sumPrices = assetPrice[i] + discountPrice[i];
+        //     double halfPrice = assetPrice[i] / 2;
+        //     double remainderPrice = assetPrice[i] % 7;
+        //     boolean isExpensive = assetPrice[i] >= 1000000;
 
-            System.out.println("장비 가격: " + assetPrice[i]);
-            System.out.println("할인된 가격: " + (assetPrice[i] - discountPrice[i]));
-            System.out.println("장비 등급: " + assetPriceString);
+        //     System.out.println("장비 가격: " + assetPrice[i]);
+        //     System.out.println("할인된 가격: " + (assetPrice[i] - discountPrice[i]));
+        //     System.out.println("장비 등급: " + assetPriceString);
 
-            System.out.println("두 금액의 합: " + sumPrices);
-            System.out.println("가격의 절반: " + halfPrice);
-            System.out.println("7로 나눈 나머지: " + remainderPrice);
+        //     System.out.println("두 금액의 합: " + sumPrices);
+        //     System.out.println("가격의 절반: " + halfPrice);
+        //     System.out.println("7로 나눈 나머지: " + remainderPrice);
  
-            System.out.println("비쌈 여부: " + isExpensive);
+        //     System.out.println("비쌈 여부: " + isExpensive);
 
-            //연도 및 가격
-            boolean isManagementTarget  = purchaseYear[i] >= 2023 && assetPrice[i] >= 1000000;
-            boolean isReplacementTarget = purchaseYear[i] < 2020 || assetPrice[i] < 500000;
-            System.out.println("관리 대상 여부: " + isManagementTarget );
-            System.out.println("교체 검토 대상: " + isReplacementTarget);
+        //     //연도 및 가격
+        //     boolean isManagementTarget  = purchaseYear[i] >= 2023 && assetPrice[i] >= 1000000;
+        //     boolean isReplacementTarget = purchaseYear[i] < 2020 || assetPrice[i] < 500000;
+        //     System.out.println("관리 대상 여부: " + isManagementTarget );
+        //     System.out.println("교체 검토 대상: " + isReplacementTarget);
 
-            //사용 여부
-            String isAvailableString;
-            if(isAvailable[i]) isAvailableString = "사용 중";
-            else isAvailableString = "미사용 중";
+        //     //사용 여부
+        //     String isAvailableString;
+        //     if(isAvailable[i]) isAvailableString = "사용 중";
+        //     else isAvailableString = "미사용 중";
             
-            System.out.println("사용 가능 여부: " + isAvailableString);
+        //     System.out.println("사용 가능 여부: " + isAvailableString);
 
-            boolean isUnavailable = !isAvailable[i];
-            System.out.println("사용 불가능 여부: " + isUnavailable);
+        //     boolean isUnavailable = !isAvailable[i];
+        //     System.out.println("사용 불가능 여부: " + isUnavailable);
 
-            //장비 상태 종합 판별
-            String assetState;
-            if(purchaseYear[i] >= 2023 && isAvailable[i]) assetState = "정상 장비";
-            else assetState = "점검 필요";
+        //     //장비 상태 종합 판별
+        //     String assetState;
+        //     if(purchaseYear[i] >= 2023 && isAvailable[i]) assetState = "정상 장비";
+        //     else assetState = "점검 필요";
 
-            String assetPriceState = checkAssetPrice(assetPrice[i]);
+        //     String assetPriceState = checkAssetPrice(assetPrice[i]);
 
-            String assetChecked;
-            if(purchaseYear[i] < 2023 || !isAvailable[i]) assetChecked = "점검 필요";
-            else assetChecked = "정상 장비";
+        //     String assetChecked;
+        //     if(purchaseYear[i] < 2023 || !isAvailable[i]) assetChecked = "점검 필요";
+        //     else assetChecked = "정상 장비";
 
-            System.out.println("장비 상태: " + assetState);
-            System.out.println("장비 가격 요약: " + assetPriceState);
-            System.out.println("점검 여부: " + assetChecked);
-            System.out.println("");
-        }
+        //     System.out.println("장비 상태: " + assetState);
+        //     System.out.println("장비 가격 요약: " + assetPriceState);
+        //     System.out.println("점검 여부: " + assetChecked);
+        //     System.out.println("");
+        // }
 
-        System.out.println("저장된 장비 이름 개수: " + assetName.size());
-        System.out.println("저장된 장비 금액 개수: " + assetPrice.length);
+        // System.out.println("저장된 장비 이름 개수: " + assetName.size());
+        // System.out.println("저장된 장비 금액 개수: " + assetPrice.length);
 
-        //while문 test
-        int n = 0;
-        ArrayList<String> assetLabel = new ArrayList<>();
+        // //while문 test
+        // int n = 0;
+        // ArrayList<String> assetLabel = new ArrayList<>();
 
-        while(n < 3) {
-            try {
-                System.out.println("[장비 등록 시작]");
-                System.out.println("[" + (n+1) + "번째 장비 등록]");
+        // while(n < 3) {
+        //     try {
+        //         System.out.println("[장비 등록 시작]");
+        //         System.out.println("[" + (n+1) + "번째 장비 등록]");
 
-                System.out.println("등록할 장비: ");
+        //         System.out.println("등록할 장비: ");
 
-                assetLabel.add(scanner.nextLine());
-                n++;
-            } catch(InputMismatchException e) {
-                System.out.println("장비 등록 중 오류가 발생했습니다.");
-            } finally {
-                System.out.println("장비 등록 작업을 종료합니다.");
-            }
-        }
+        //         assetLabel.add(scanner.nextLine());
+        //         n++;
+        //     } catch(InputMismatchException e) {
+        //         System.out.println("장비 등록 중 오류가 발생했습니다.");
+        //     } finally {
+        //         System.out.println("장비 등록 작업을 종료합니다.");
+        //     }
+        // }
 
-        for(int i = 0; i < 3; i++) {
-            System.out.println("등록된 장비: " + assetLabel.get(i));
-        }
+        // for(int i = 0; i < 3; i++) {
+        //     System.out.println("등록된 장비: " + assetLabel.get(i));
+        // }
 
-        //ArrayList에서 삭제
-        assetLabel.remove(1);
-        for(int i = 0; i < assetLabel.size(); i++) {
-            System.out.println("삭제 후 남아있는 장비: " + assetLabel.get(i));
-        }
+        // //ArrayList에서 삭제
+        // assetLabel.remove(1);
+        // for(int i = 0; i < assetLabel.size(); i++) {
+        //     System.out.println("삭제 후 남아있는 장비: " + assetLabel.get(i));
+        // }
 
-        //break
-        for(int i = 1; i <= 5; i++) {
-            if(i == 4) break;
+        // //break
+        // for(int i = 1; i <= 5; i++) {
+        //     if(i == 4) break;
 
-            System.out.println(i);
-        }
+        //     System.out.println(i);
+        // }
 
-        //continue
-        for(int i = 1; i <= 5; i++) {
-            if(i == 3) continue;
+        // //continue
+        // for(int i = 1; i <= 5; i++) {
+        //     if(i == 3) continue;
 
-            System.out.println(i);
-        }
+        //     System.out.println(i);
+        // }
 
-        Asset testDesktop = new Asset("데스크톱", "PC-001", "PC", 2025, 3500000, 15000, true);
-        printAsset(testDesktop);
+        // Asset testDesktop = new Asset("데스크톱", "PC-001", "PC", 2025, 3500000, 15000, true);
+        // printAsset(testDesktop);
 
-        Asset testLaptop = new Asset("노트북", "PC-002", "노트북", 2023, 1500000, 10000, true);
-        printAsset(testLaptop);
+        // Asset testLaptop = new Asset("노트북", "PC-002", "노트북", 2023, 1500000, 10000, true);
+        // printAsset(testLaptop);
 
-        testDesktop.setPrice(-5000);
-        System.out.println(testDesktop.getPrice());
+        // testDesktop.setPrice(-5000);
+        // System.out.println(testDesktop.getPrice());
 
-        Computer c_desktop = new Computer("데스크톱_2", "PC-003", "PC", 2023, 2500000, 10000, true, "Intel i5", 32, 1000);
-        Printer p_printer = new Printer("레이저 프린터", "PR-001", "프린터", 2024, 500000, 10000, true, 30, true);
+        // Computer c_desktop = new Computer("데스크톱_2", "PC-003", "PC", 2023, 2500000, 10000, true, "Intel i5", 32, 1000);
+        // Printer p_printer = new Printer("레이저 프린터", "PR-001", "프린터", 2024, 500000, 10000, true, 30, true);
         
-        c_desktop.printInfo();
-        c_desktop.checkAsset();
+        // c_desktop.printInfo();
+        // c_desktop.checkAsset();
 
-        System.out.println();
+        // System.out.println();
 
-        p_printer.printInfo();
-        p_printer.checkAsset();
+        // p_printer.printInfo();
+        // p_printer.checkAsset();
 
-        try {
-            int num1 = 1000000;
-            int num2 = 0;
+        // try {
+        //     int num1 = 1000000;
+        //     int num2 = 0;
 
-            System.out.println(num1 / num2);
-        } catch(ArithmeticException e) {
-            System.out.println("0으로 나눌 수 없습니다.");
-        }        
+        //     System.out.println(num1 / num2);
+        // } catch(ArithmeticException e) {
+        //     System.out.println("0으로 나눌 수 없습니다.");
+        // }        
 
-        try {
-            checkPrice(100000);
-        } catch (IllegalArgumentException  e) {
-            System.out.println("[오류 발생!]" + e.getMessage());
-        }
+        // try {
+        //     checkPrice(100000);
+        // } catch (IllegalArgumentException  e) {
+        //     System.out.println("[오류 발생!]" + e.getMessage());
+        // }
 
-        try {
-            checkPrice(-1000);
-        } catch (IllegalArgumentException  e) {
-            System.out.println("[오류 발생!]" + e.getMessage());
-        }
+        // try {
+        //     checkPrice(-1000);
+        // } catch (IllegalArgumentException  e) {
+        //     System.out.println("[오류 발생!]" + e.getMessage());
+        // }
 
         //위의 내용을 객체 형식으로 변환
         ArrayList<Asset> assets = new ArrayList<>();
-        Asset desktop_1 = new Asset("데스크톱_1", "PC-001", "PC", 2025, 4500000, 15000, true);
-        Asset desktop_2 = new Asset("데스크톱_2", "PC-002", "PC", 2021, 3900000, 10000, true);
-        Asset desktop_3 = new Asset("데스크톱_3", "PC-003", "PC", 2026, 5900000, 16000, true);
-        assets.add(desktop_1);
-        assets.add(desktop_2);
-        assets.add(desktop_3);
+        // Asset desktop_1 = new Asset("데스크톱_1", "PC-001", "PC", 2025, 4500000, 15000, true);
+        // Asset desktop_2 = new Asset("데스크톱_2", "PC-002", "PC", 2021, 3900000, 10000, true);
+        // Asset desktop_3 = new Asset("데스크톱_3", "PC-003", "PC", 2026, 5900000, 16000, true);
+        // assets.add(desktop_1);
+        // assets.add(desktop_2);
+        // assets.add(desktop_3);
 
-        System.out.println(assets.size());
+        // System.out.println(assets.size());
 
-        printAsset(assets);
+        // printAsset(assets);
 
-        Asset searchedAsset = searchAsset(assets, scanner);
-        if(searchedAsset != null) printAsset(searchedAsset);
+        // Asset searchedAsset = searchAsset(assets, scanner);
+        // if(searchedAsset != null) printAsset(searchedAsset);
 
-        addAsset(assets, scanner);
+        // addAsset(assets, scanner);
 
-        boolean isDelete = deleteAsset(assets, scanner);
-        System.out.println("삭제 여부: " + isDelete);
+        // boolean isDelete = deleteAsset(assets, scanner);
+        // System.out.println("삭제 여부: " + isDelete);
 
-        scanner.close();        
+        int menu_number;
+
+        while(true) {
+            System.out.println("========== 자산 관리 프로그램 ==========");
+            System.out.println("1. 전체 장비 조회");
+            System.out.println("2. 장비 등록");
+            System.out.println("3. 장비 검색");
+            System.out.println("4. 장비 삭제");
+            System.out.println("5. 프로그램 종료");
+            System.out.println("=======================================");
+
+            try {
+                System.out.print("메뉴를 선택해 주십시오: ");
+                menu_number = scanner.nextInt();
+                scanner.nextLine();
+
+                if(menu_number == 5) break;
+                switch (menu_number) {
+                    case 1:
+                        printAsset(assets);
+                        break;
+                
+                    case 2:
+                        addAsset(assets, scanner);
+                        break;
+                        
+                    case 3:
+                        Asset searchedAsset = searchAsset(assets, scanner);
+                        if(searchedAsset != null) printAsset(searchedAsset);
+                        break;
+
+                    case 4:
+                        deleteAsset(assets, scanner);
+                        break;
+                        
+                    default:
+                        System.out.println("[잘못된 입력] 다시 입력해주십시오");
+                        break;
+                }
+            } catch(InputMismatchException e) {
+                scanner.nextLine();
+                System.out.println("[잘못된 입력] 다시 입력해주십시오");
+                
+            }
+        }
+
+
+
+        scanner.close();
 
         System.out.println("===============");
     }
@@ -323,19 +371,55 @@ public class App {
         String addAssetType = s.nextLine();
 
         System.out.print("구매연도:");
-        int addAssetPurchaseYear = s.nextInt();
+        int addAssetPurchaseYear;
+        while(true) {
+            try {
+                addAssetPurchaseYear = s.nextInt();
+                break;
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 구매연도: ");
+                s.nextLine();
+            }
+        }
         s.nextLine();
 
         System.out.print("가격:");
-        double addAssetPrice = s.nextDouble();
+        double addAssetPrice;
+        while(true) {
+            try {
+                addAssetPrice = s.nextDouble();
+                break;
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 가격: ");
+                s.nextLine();
+            }
+        }
         s.nextLine();
 
         System.out.print("할인금액:");
-        double addAssetDiscountPrice = s.nextDouble();
+        double addAssetDiscountPrice;
+        while(true) {
+            try {
+                addAssetDiscountPrice = s.nextDouble();
+                break;
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 할인금액: ");
+                s.nextLine();
+            }
+        }
         s.nextLine();
 
         System.out.print("사용가능여부(true/false):");
-        boolean addAssetIsAvailable = s.nextBoolean();
+        boolean addAssetIsAvailable;
+        while(true) {
+            try {
+                addAssetIsAvailable = s.nextBoolean();
+                break;
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 사용가능여부(true/false): ");
+                s.nextLine();
+            }
+        }
         s.nextLine();
 
         Asset asset = new Asset(addAssetName, addAssetCode, addAssetType, addAssetPurchaseYear, addAssetPrice, addAssetDiscountPrice, addAssetIsAvailable);
