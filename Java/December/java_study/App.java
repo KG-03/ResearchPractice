@@ -355,7 +355,15 @@ public class App {
     }
 
     public static void addAsset(ArrayList<Asset> assets, Asset asset) {
-        assets.add(asset);
+        String addAssetCode = asset.getCode();
+        Asset existingAsset = searchAsset(assets, addAssetCode, true);
+        if(existingAsset != null) {
+            System.out.println("[등록 불가] 이미 등록된 관리 번호를 사용 중인 장비입니다.");
+        }
+        else {
+            assets.add(asset);
+            System.out.println("[등록 성공] 정상적으로 장비가 등록되었습니다.");
+        }
     }
 
     public static void addAsset(ArrayList<Asset> assets, Scanner s) {
@@ -365,7 +373,16 @@ public class App {
         String addAssetName = s.nextLine();
 
         System.out.print("관리번호:");
-        String addAssetCode = s.nextLine();
+        String addAssetCode;
+        while(true) {
+            addAssetCode = s.nextLine();
+
+            if(searchAsset(assets, addAssetCode, true) != null) {
+                System.out.println("[등록 불가] 이미 등록된 관리 번호를 사용 중인 장비입니다.");
+            } else {
+                break;
+            }
+        }
 
         System.out.print("종류:");
         String addAssetType = s.nextLine();
@@ -423,10 +440,30 @@ public class App {
         s.nextLine();
 
         Asset asset = new Asset(addAssetName, addAssetCode, addAssetType, addAssetPurchaseYear, addAssetPrice, addAssetDiscountPrice, addAssetIsAvailable);
-        assets.add(asset);
+        addAsset(assets, asset);
     }
 
     public static Asset searchAsset(ArrayList<Asset> assets, String s) {
+        return searchAsset(assets, s, false);
+    }
+
+    public static Asset searchAsset(ArrayList<Asset> assets, Scanner s) {
+        System.out.print("검색할 코드:");
+        String searchCode = s.nextLine();
+
+        return searchAsset(assets, searchCode, false);
+    }
+
+    public static Asset searchAsset(ArrayList<Asset> assets, Asset asset) {
+        if(asset == null) {
+            System.out.println("[오류] 객체 전달이 잘못되었습니다!");
+            return null;
+        }
+        String searchCode = asset.getCode();
+        return searchAsset(assets, searchCode, false);
+    }
+
+    public static Asset searchAsset(ArrayList<Asset> assets, String s, boolean isAdd) {
         for(int i = 0; i < assets.size(); i++) {
             Asset a = assets.get(i);
             if(a.getCode().equals(s)) {
@@ -434,22 +471,7 @@ public class App {
             }
         }
 
-        System.out.println("찾으려는 장비가 없습니다.");
-        return null;
-    }
-
-    public static Asset searchAsset(ArrayList<Asset> assets, Scanner s) {
-        System.out.print("검색할 코드:");
-        String searchCode = s.nextLine();
-
-        for(int i = 0; i < assets.size(); i++) {
-            Asset a = assets.get(i);
-            if(a.getCode().equals(searchCode)) {
-                return a;
-            }
-        }
-
-        System.out.println("찾으려는 장비가 없습니다.");
+        if(!isAdd) System.out.println("찾으려는 장비가 없습니다.");
         return null;
     }
 
