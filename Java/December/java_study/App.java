@@ -392,7 +392,9 @@ public class App {
         while(true) {
             try {
                 addAssetPurchaseYear = s.nextInt();
-                break;
+
+                if(addAssetPurchaseYear >= 1961 && addAssetPurchaseYear <= 2026) break;
+                else System.out.print("[잘못된 입력] 구매연도: ");
             } catch(InputMismatchException e) {
                 System.out.print("[잘못된 입력] 구매연도: ");
                 s.nextLine();
@@ -405,7 +407,9 @@ public class App {
         while(true) {
             try {
                 addAssetPrice = s.nextDouble();
-                break;
+
+                if(addAssetPrice >= 0) break;
+                else System.out.print("[잘못된 입력] 가격: ");
             } catch(InputMismatchException e) {
                 System.out.print("[잘못된 입력] 가격: ");
                 s.nextLine();
@@ -418,7 +422,9 @@ public class App {
         while(true) {
             try {
                 addAssetDiscountPrice = s.nextDouble();
-                break;
+
+                if(addAssetDiscountPrice >= 0 && addAssetDiscountPrice <= addAssetPrice) break;
+                else System.out.print("[잘못된 입력] 할인금액: ");
             } catch(InputMismatchException e) {
                 System.out.print("[잘못된 입력] 할인금액: ");
                 s.nextLine();
