@@ -445,8 +445,12 @@ public class App {
         }
         s.nextLine();
 
-        Asset asset = new Asset(addAssetName, addAssetCode, addAssetType, addAssetPurchaseYear, addAssetPrice, addAssetDiscountPrice, addAssetIsAvailable);
-        addAsset(assets, asset);
+        try {
+            Asset asset = new Asset(addAssetName, addAssetCode, addAssetType, addAssetPurchaseYear, addAssetPrice, addAssetDiscountPrice, addAssetIsAvailable);
+            addAsset(assets, asset);
+        } catch (IllegalArgumentException e) {
+            System.out.println("[객체 생성 실패] " + e.getMessage());
+        }
     }
 
     public static Asset searchAsset(ArrayList<Asset> assets, String s) {
