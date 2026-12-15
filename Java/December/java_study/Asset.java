@@ -11,6 +11,18 @@ public class Asset {
 
     public Asset() {}
 
+    public Asset(Asset asset) {
+        this.name = asset.name;
+        this.code = asset.code;
+        this.type = asset.type;
+
+        setPurchaseYear(asset.getPurchaseYear());
+        setPrice(asset.getPrice());
+        setDiscountPrice(asset.getDiscountPrice());
+        
+        this.isAvailable = asset.isAvailable();
+    }
+
     public Asset(String name, String code, String type,
         int purchaseYear, double price, double discountPrice, boolean isAvailable) {
         this.name = name;
@@ -53,16 +65,21 @@ public class Asset {
     public void setCode(String code) { this.code = code; }
     public void setType(String type) { this.type = type; }
     public void setPurchaseYear(int year) {
-        if(year <= 1960) { this.purchaseYear = 1960; }
-        else this.purchaseYear = year;
+        if(year <= 1960) throw new IllegalArgumentException("[값 오류] 년도는 1960 이하가 될 수 없습니다.");
+        if(year > 2026) throw new IllegalArgumentException("[값 오류] 년도는 2026 초과가 될 수 없습니다.");
+        
+        this.purchaseYear = year;
     }
     public void setPrice(double price) {
-        if(price <= 0) { this.price = 0; }
-        else this.price = price;
+        if(price <= 0) throw new IllegalArgumentException("[값 오류] 가격은 0 이하가 될 수 없습니다.");
+        if(price < getDiscountPrice())throw new IllegalArgumentException("[값 오류] 가격은 할인 가격보다 작을 수 없습니다.");
+        this.price = price;
     }
     public void setDiscountPrice(double discountPrice) {
-        if(discountPrice <= 0) { this.discountPrice = 0; }
-        else this.discountPrice = discountPrice;
+        if(discountPrice < 0) throw new IllegalArgumentException("[값 오류] 할인 가격은 0 미만이 될 수 없습니다.");
+        if(getPrice() < discountPrice) throw new IllegalArgumentException("[값 오류] 할인 가격은 가격을 초과할 수 없습니다.");
+        
+        this.discountPrice = discountPrice;
     }
     public void setAvailable(boolean isAvailable) {
         this.isAvailable = isAvailable;
