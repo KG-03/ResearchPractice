@@ -261,7 +261,8 @@ public class App {
             System.out.println("2. 장비 등록");
             System.out.println("3. 장비 검색");
             System.out.println("4. 장비 삭제");
-            System.out.println("5. 프로그램 종료");
+            System.out.println("5. 장비 정보 수정");
+            System.out.println("6. 프로그램 종료");
             System.out.println("=======================================");
 
             try {
@@ -269,7 +270,7 @@ public class App {
                 menu_number = scanner.nextInt();
                 scanner.nextLine();
 
-                if(menu_number == 5) break;
+                if(menu_number == 6) break;
                 switch (menu_number) {
                     case 1:
                         printAsset(assets);
@@ -288,6 +289,10 @@ public class App {
                         deleteAsset(assets, scanner);
                         break;
                         
+                    case 5:
+                        editAsset(assets, scanner);
+                        break;
+
                     default:
                         System.out.println("[잘못된 입력] 다시 입력해주십시오");
                         break;
@@ -298,8 +303,6 @@ public class App {
                 
             }
         }
-
-
 
         scanner.close();
 
@@ -408,7 +411,7 @@ public class App {
             try {
                 addAssetPrice = s.nextDouble();
 
-                if(addAssetPrice >= 0) break;
+                if(addAssetPrice > 0) break;
                 else System.out.print("[잘못된 입력] 가격: ");
             } catch(InputMismatchException e) {
                 System.out.print("[잘못된 입력] 가격: ");
@@ -417,16 +420,16 @@ public class App {
         }
         s.nextLine();
 
-        System.out.print("할인금액:");
+        System.out.print("할인가격:");
         double addAssetDiscountPrice;
         while(true) {
             try {
                 addAssetDiscountPrice = s.nextDouble();
 
                 if(addAssetDiscountPrice >= 0 && addAssetDiscountPrice <= addAssetPrice) break;
-                else System.out.print("[잘못된 입력] 할인금액: ");
+                else System.out.print("[잘못된 입력] 할인가격: ");
             } catch(InputMismatchException e) {
-                System.out.print("[잘못된 입력] 할인금액: ");
+                System.out.print("[잘못된 입력] 할인가격: ");
                 s.nextLine();
             }
         }
@@ -505,6 +508,167 @@ public class App {
 
         return assets.remove(asset);
     }    
+
+    public static void editAsset(ArrayList<Asset> assets, Scanner s) {
+        String editAssetCode;
+        Asset editAsset;
+        int editState = 0;
+
+        System.out.print("수정할 장비의 관리번호: ");
+
+        while(true) {
+            editAssetCode = s.nextLine();
+            editAsset = searchAsset(assets, editAssetCode);
+
+            if(editAsset == null) {
+                System.out.println("== [오류] 관리번호가 잘못 입력되었습니다. ==");
+                System.out.println("1. 다시 입력");
+                System.out.println("2. 수정 종료");
+                System.out.println("=========================================");
+                System.out.print("메뉴를 선택해 주십시오: ");
+                editState = s.nextInt();
+                s.nextLine();
+
+                if(editState == 2) return;
+                else if(editState == 1) {
+                    System.out.print("관리번호를 다시 입력해 주십시오: ");
+                    continue;
+                } else {
+                    System.out.println("[잘못된 입력] 다시 선택해 주십시오.");
+                    continue;
+                }
+            }
+
+            break;
+        }
+
+        while(true) {
+            System.out.println("==== 수정하고 싶은 항목을 선택해주세요. ====");
+            System.out.println("1. 장비이름");
+            System.out.println("2. 관리번호");
+            System.out.println("3. 장비종류");
+            System.out.println("4. 구매연도");
+            System.out.println("5. 가격");
+            System.out.println("6. 할인가격");
+            System.out.println("7. 사용가능여부");
+            System.out.println("8. 수정 종료");
+            System.out.println("========================================");            
+            System.out.print("메뉴를 선택해 주십시오: ");
+            editState = s.nextInt();
+            s.nextLine();
+
+            if(editState == 8) break;
+            switch (editState) {
+                case 1:
+                    System.out.print("새 장비이름: ");
+                    String newAssetName = s.nextLine();
+                    editAsset.setName(newAssetName);
+                    break;
+
+                case 2:
+                    System.out.print("새 관리번호: ");
+                    String newAssetCode = s.nextLine();
+                    Asset existingAsset = searchAsset(assets, newAssetCode, true);
+                    if(existingAsset != null && existingAsset != editAsset) {
+                        System.out.println("[수정 불가] 이미 존재하는 관리 번호입니다.");
+                        break;
+                    }
+                    editAsset.setCode(newAssetCode);
+                    break;
+
+                case 3:
+                    System.out.print("장비종류 수정: ");
+                    String newAssetType = s.nextLine();
+                    editAsset.setType(newAssetType);
+                    break;
+
+                case 4:
+                    System.out.print("구매연도 수정: ");
+                    int newAssetPurchaseYear;
+                    while(true) {
+                        try {
+                            newAssetPurchaseYear = s.nextInt();
+                            if(newAssetPurchaseYear >= 1961 && newAssetPurchaseYear <= 2026) break;
+                            else System.out.print("[잘못된 입력] 구매연도: ");
+                        } catch(InputMismatchException e) {
+                            System.out.print("[잘못된 입력] 구매연도: ");
+                            s.nextLine();
+                        }
+                    }
+                    s.nextLine();
+                    try {
+                        editAsset.setPurchaseYear(newAssetPurchaseYear);
+                    } catch(IllegalArgumentException e) {
+                        System.out.println("[수정 불가] " + e.getMessage());
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("가격 수정: ");
+                    double newAssetPrice;
+                    while(true) {
+                        try {
+                            newAssetPrice = s.nextDouble();
+
+                            if(newAssetPrice > 0) break;
+                            else System.out.print("[잘못된 입력] 가격: ");
+                        } catch(InputMismatchException e) {
+                            System.out.print("[잘못된 입력] 가격: ");
+                            s.nextLine();
+                        }
+                    }
+                    s.nextLine();
+                    try {
+                        editAsset.setPrice(newAssetPrice);
+                    } catch(IllegalArgumentException e) {
+                        System.out.println("[수정 불가] " + e.getMessage());
+                    }
+                    break;
+
+                case 6:
+                    System.out.print("할인가격 수정: ");
+                    double newAssetDiscountPrice;
+                    while(true) {
+                        try {
+                            newAssetDiscountPrice = s.nextDouble();
+
+                            if(newAssetDiscountPrice >= 0 && newAssetDiscountPrice <= editAsset.getPrice()) break;
+                            else System.out.print("[잘못된 입력] 할인가격: ");
+                        } catch(InputMismatchException e) {
+                            System.out.print("[잘못된 입력] 할인가격: ");
+                            s.nextLine();
+                        }
+                    }
+                    s.nextLine();
+                    try {
+                        editAsset.setDiscountPrice(newAssetDiscountPrice);
+                    } catch(IllegalArgumentException e) {
+                        System.out.println("[수정 불가] " + e.getMessage());
+                    }
+                    break;
+
+                case 7:
+                    System.out.print("사용가능여부 수정(true/false): ");
+                    boolean newAssetAvailable;
+                    while(true) {
+                        try {
+                            newAssetAvailable = s.nextBoolean();
+                            break;
+                        } catch(InputMismatchException e) {
+                            System.out.print("[잘못된 입력] 사용가능여부(true/false): ");
+                            s.nextLine();
+                        }
+                    }
+                    s.nextLine();
+                    editAsset.setAvailable(newAssetAvailable);
+                    break;
+
+                default:
+                    System.out.println("[잘못된 입력] 다시 선택해 주십시오.");
+                    break;
+            }
+        }
+    }
 
     public static void checkPrice(double price) throws IllegalArgumentException {
         if(price < 0) throw new IllegalArgumentException("가격은 음수일 수 없습니다.");
