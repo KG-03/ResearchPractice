@@ -281,8 +281,7 @@ public class App {
                         break;
                         
                     case 3:
-                        Asset searchedAsset = searchAsset(assets, scanner);
-                        if(searchedAsset != null) printAsset(searchedAsset);
+                        searchAssetMenu(assets, scanner);
                         break;
 
                     case 4:
@@ -297,13 +296,13 @@ public class App {
                         System.out.println("[잘못된 입력] 다시 입력해주십시오");
                         break;
                 }
+                System.out.println();
             } catch(InputMismatchException e) {
                 scanner.nextLine();
                 System.out.println("[잘못된 입력] 다시 입력해주십시오");
                 
             }
         }
-
         scanner.close();
 
         System.out.println("===============");
@@ -337,6 +336,8 @@ public class App {
         System.out.println("할인되는 가격: " + asset.getDiscountPrice());
 
         System.out.println("사용 가능 여부: " + asset.isAvailable());
+
+        System.out.println();
     }
 
     public static void printAsset(ArrayList<Asset> assets) {
@@ -359,7 +360,7 @@ public class App {
 
     public static void addAsset(ArrayList<Asset> assets, Asset asset) {
         String addAssetCode = asset.getCode();
-        Asset existingAsset = searchAsset(assets, addAssetCode, true);
+        Asset existingAsset = searchAssetByCode(assets, addAssetCode, true);
         if(existingAsset != null) {
             System.out.println("[등록 불가] 이미 등록된 관리 번호를 사용 중인 장비입니다.");
         }
@@ -380,7 +381,7 @@ public class App {
         while(true) {
             addAssetCode = s.nextLine();
 
-            if(searchAsset(assets, addAssetCode, true) != null) {
+            if(searchAssetByCode(assets, addAssetCode, true) != null) {
                 System.out.println("[등록 불가] 이미 등록된 관리 번호를 사용 중인 장비입니다.");
             } else {
                 break;
@@ -456,30 +457,71 @@ public class App {
         }
     }
 
-    public static Asset searchAsset(ArrayList<Asset> assets, String s) {
-        return searchAsset(assets, s, false);
+    public static void searchAssetMenu(ArrayList<Asset> assets, Scanner s) {
+        int search_menu_number;
+
+        while(true) {
+            System.out.println("========== 장비 검색 ==========");
+            System.out.println("1. 관리 번호로 검색");
+            System.out.println("2. 장비 이름으로 검색");
+            System.out.println("3. 장비 종류로 검색");
+            System.out.println("4. 검색 종료");
+            System.out.println("===============================");            
+            System.out.print("검색 방법을 선택해주세요: ");
+            search_menu_number = s.nextInt();
+            s.nextLine();
+
+            if(search_menu_number == 4) return;
+            switch (search_menu_number) {
+                case 1:
+                    Asset searchAsset = searchAssetByCode(assets, s);
+                    if(searchAsset != null) printAsset(searchAsset);
+                    else System.out.println("검색 결과가 없습니다!");
+                    break;
+                case 2:
+                    System.out.print("검색할 장비 이름: ");
+                    String searchAssetName = s.nextLine();
+                    searchAssetByName(assets, searchAssetName);
+                    break;
+
+                case 3:
+                    System.out.print("검색할 장비 종류: ");
+                    String searchAssetType = s.nextLine();
+                    searchAssetByType(assets, searchAssetType);
+                    break;
+                    
+                default:
+                    System.out.println("[오류] 잘못된 입력입니다!");
+                    break;
+            }
+            System.out.println();
+        }
     }
 
-    public static Asset searchAsset(ArrayList<Asset> assets, Scanner s) {
+    public static Asset searchAssetByCode(ArrayList<Asset> assets, String assetCode) {
+        return searchAssetByCode(assets, assetCode, false);
+    }
+
+    public static Asset searchAssetByCode(ArrayList<Asset> assets, Scanner s) {
         System.out.print("검색할 코드:");
         String searchCode = s.nextLine();
 
-        return searchAsset(assets, searchCode, false);
+        return searchAssetByCode(assets, searchCode, false);
     }
 
-    public static Asset searchAsset(ArrayList<Asset> assets, Asset asset) {
+    public static Asset searchAssetByCode(ArrayList<Asset> assets, Asset asset) {
         if(asset == null) {
             System.out.println("[오류] 객체 전달이 잘못되었습니다!");
             return null;
         }
         String searchCode = asset.getCode();
-        return searchAsset(assets, searchCode, false);
+        return searchAssetByCode(assets, searchCode, false);
     }
 
-    public static Asset searchAsset(ArrayList<Asset> assets, String s, boolean isAdd) {
+    public static Asset searchAssetByCode(ArrayList<Asset> assets, String assetCode, boolean isAdd) {
         for(int i = 0; i < assets.size(); i++) {
             Asset a = assets.get(i);
-            if(a.getCode().equals(s)) {
+            if(a.getCode().equals(assetCode)) {
                 return a;
             }
         }
@@ -488,8 +530,35 @@ public class App {
         return null;
     }
 
+    public static void searchAssetByName(ArrayList<Asset> assets, String assetName) {
+        boolean isFound = false;
+
+        for(int i = 0; i < assets.size(); i++) {
+            Asset a = assets.get(i);
+            if(a.getName().contains(assetName)) {
+                printAsset(a);
+                if(!isFound) isFound = true;
+            }
+        }
+
+        if(!isFound) System.out.println("검색 결과가 없습니다!");
+    }
+
+    public static void searchAssetByType(ArrayList<Asset> assets, String assetType) {
+        boolean isFound = false;
+        for(int i = 0; i < assets.size(); i++) {
+            Asset a = assets.get(i);
+            if(a.getType().equals(assetType)) {
+                printAsset(a);
+                if(!isFound) isFound = true;
+            }
+        }
+
+        if(!isFound) System.out.println("검색 결과가 없습니다!");
+    }
+
     public static boolean deleteAsset(ArrayList<Asset> assets, String s) {
-        Asset deleteAsset = searchAsset(assets, s);
+        Asset deleteAsset = searchAssetByCode(assets, s);
         return deleteAsset(assets, deleteAsset);
     }
 
@@ -518,7 +587,7 @@ public class App {
 
         while(true) {
             editAssetCode = s.nextLine();
-            editAsset = searchAsset(assets, editAssetCode);
+            editAsset = searchAssetByCode(assets, editAssetCode);
 
             if(editAsset == null) {
                 System.out.println("== [오류] 관리번호가 잘못 입력되었습니다. ==");
@@ -568,7 +637,7 @@ public class App {
                 case 2:
                     System.out.print("새 관리번호: ");
                     String newAssetCode = s.nextLine();
-                    Asset existingAsset = searchAsset(assets, newAssetCode, true);
+                    Asset existingAsset = searchAssetByCode(assets, newAssetCode, true);
                     if(existingAsset != null && existingAsset != editAsset) {
                         System.out.println("[수정 불가] 이미 존재하는 관리 번호입니다.");
                         break;
