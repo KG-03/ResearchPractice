@@ -392,62 +392,16 @@ public class App {
         String addAssetType = s.nextLine();
 
         System.out.print("구매연도:");
-        int addAssetPurchaseYear;
-        while(true) {
-            try {
-                addAssetPurchaseYear = s.nextInt();
-
-                if(addAssetPurchaseYear >= 1961 && addAssetPurchaseYear <= 2026) break;
-                else System.out.print("[잘못된 입력] 구매연도: ");
-            } catch(InputMismatchException e) {
-                System.out.print("[잘못된 입력] 구매연도: ");
-                s.nextLine();
-            }
-        }
-        s.nextLine();
+        int addAssetPurchaseYear = inputPurchaseYear(s);
 
         System.out.print("가격:");
-        double addAssetPrice;
-        while(true) {
-            try {
-                addAssetPrice = s.nextDouble();
-
-                if(addAssetPrice > 0) break;
-                else System.out.print("[잘못된 입력] 가격: ");
-            } catch(InputMismatchException e) {
-                System.out.print("[잘못된 입력] 가격: ");
-                s.nextLine();
-            }
-        }
-        s.nextLine();
+        double addAssetPrice = inputPrice(s);
 
         System.out.print("할인가격:");
-        double addAssetDiscountPrice;
-        while(true) {
-            try {
-                addAssetDiscountPrice = s.nextDouble();
-
-                if(addAssetDiscountPrice >= 0 && addAssetDiscountPrice <= addAssetPrice) break;
-                else System.out.print("[잘못된 입력] 할인가격: ");
-            } catch(InputMismatchException e) {
-                System.out.print("[잘못된 입력] 할인가격: ");
-                s.nextLine();
-            }
-        }
-        s.nextLine();
+        double addAssetDiscountPrice = inputDiscountPrice(s, addAssetPrice);
 
         System.out.print("사용가능여부(true/false):");
-        boolean addAssetIsAvailable;
-        while(true) {
-            try {
-                addAssetIsAvailable = s.nextBoolean();
-                break;
-            } catch(InputMismatchException e) {
-                System.out.print("[잘못된 입력] 사용가능여부(true/false): ");
-                s.nextLine();
-            }
-        }
-        s.nextLine();
+        boolean addAssetIsAvailable = inputAvailable(s);
 
         try {
             Asset asset = new Asset(addAssetName, addAssetCode, addAssetType, addAssetPurchaseYear, addAssetPrice, addAssetDiscountPrice, addAssetIsAvailable);
@@ -653,18 +607,7 @@ public class App {
 
                 case 4:
                     System.out.print("구매연도 수정: ");
-                    int newAssetPurchaseYear;
-                    while(true) {
-                        try {
-                            newAssetPurchaseYear = s.nextInt();
-                            if(newAssetPurchaseYear >= 1961 && newAssetPurchaseYear <= 2026) break;
-                            else System.out.print("[잘못된 입력] 구매연도: ");
-                        } catch(InputMismatchException e) {
-                            System.out.print("[잘못된 입력] 구매연도: ");
-                            s.nextLine();
-                        }
-                    }
-                    s.nextLine();
+                    int newAssetPurchaseYear = inputPurchaseYear(s);
                     try {
                         editAsset.setPurchaseYear(newAssetPurchaseYear);
                     } catch(IllegalArgumentException e) {
@@ -674,19 +617,7 @@ public class App {
 
                 case 5:
                     System.out.print("가격 수정: ");
-                    double newAssetPrice;
-                    while(true) {
-                        try {
-                            newAssetPrice = s.nextDouble();
-
-                            if(newAssetPrice > 0) break;
-                            else System.out.print("[잘못된 입력] 가격: ");
-                        } catch(InputMismatchException e) {
-                            System.out.print("[잘못된 입력] 가격: ");
-                            s.nextLine();
-                        }
-                    }
-                    s.nextLine();
+                    double newAssetPrice = inputPrice(s);
                     try {
                         editAsset.setPrice(newAssetPrice);
                     } catch(IllegalArgumentException e) {
@@ -696,19 +627,7 @@ public class App {
 
                 case 6:
                     System.out.print("할인가격 수정: ");
-                    double newAssetDiscountPrice;
-                    while(true) {
-                        try {
-                            newAssetDiscountPrice = s.nextDouble();
-
-                            if(newAssetDiscountPrice >= 0 && newAssetDiscountPrice <= editAsset.getPrice()) break;
-                            else System.out.print("[잘못된 입력] 할인가격: ");
-                        } catch(InputMismatchException e) {
-                            System.out.print("[잘못된 입력] 할인가격: ");
-                            s.nextLine();
-                        }
-                    }
-                    s.nextLine();
+                    double newAssetDiscountPrice = inputDiscountPrice(s, editAsset.getPrice());
                     try {
                         editAsset.setDiscountPrice(newAssetDiscountPrice);
                     } catch(IllegalArgumentException e) {
@@ -718,17 +637,7 @@ public class App {
 
                 case 7:
                     System.out.print("사용가능여부 수정(true/false): ");
-                    boolean newAssetAvailable;
-                    while(true) {
-                        try {
-                            newAssetAvailable = s.nextBoolean();
-                            break;
-                        } catch(InputMismatchException e) {
-                            System.out.print("[잘못된 입력] 사용가능여부(true/false): ");
-                            s.nextLine();
-                        }
-                    }
-                    s.nextLine();
+                    boolean newAssetAvailable = inputAvailable(s);
                     editAsset.setAvailable(newAssetAvailable);
                     break;
 
@@ -744,6 +653,78 @@ public class App {
 
         System.out.println("가격이 정상입니다.");
     }
+
+    //검증 함수
+    public static int inputPurchaseYear(Scanner s) {
+        int inputPurchaseYear;
+        while(true) {
+            try {
+                inputPurchaseYear = s.nextInt();
+
+                if(inputPurchaseYear >= 1961 && inputPurchaseYear <= 2026) break;
+                else System.out.print("[잘못된 입력] 구매연도: ");
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 구매연도: ");
+                s.nextLine();
+            }
+        }
+        s.nextLine();
+
+        return inputPurchaseYear;
+    }
+
+    public static double inputPrice(Scanner s) {
+        double inputPrice;
+        while(true) {
+            try {
+                inputPrice = s.nextDouble();
+
+                if(inputPrice > 0) break;
+                else System.out.print("[잘못된 입력] 가격: ");
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 가격: ");
+                s.nextLine();
+            }
+        }
+        s.nextLine();
+
+        return inputPrice;
+    }
+
+    public static double inputDiscountPrice(Scanner s, double price) {
+        double inputDiscountPrice;
+        while(true) {
+            try {
+                inputDiscountPrice = s.nextDouble();
+
+                if(inputDiscountPrice >= 0 && inputDiscountPrice <= price) break;
+                else System.out.print("[잘못된 입력] 할인가격: ");
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 할인가격: ");
+                s.nextLine();
+            }
+        }
+        s.nextLine();
+
+        return inputDiscountPrice;
+    }
+
+    public static boolean inputAvailable(Scanner s) {
+        boolean inputAvailable;
+        while(true) {
+            try {
+                inputAvailable = s.nextBoolean();
+                break;
+            } catch(InputMismatchException e) {
+                System.out.print("[잘못된 입력] 사용가능여부(true/false): ");
+                s.nextLine();
+            }
+        }
+        s.nextLine();
+
+        return inputAvailable;
+    }
+
 }
 
 //chcp 65001
