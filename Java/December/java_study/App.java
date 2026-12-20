@@ -253,6 +253,27 @@ public class App {
         // boolean isDelete = deleteAsset(assets, scanner);
         // System.out.println("삭제 여부: " + isDelete);
 
+        //AssetManager 구현 관계를 통해 사용할 수 있는 인터페이스형 자료형
+        AssetManager am_computer = new Computer("데스크톱_1", "PC-001", "PC", 2025, 4500000, 15000, true, "cpu", 1, 1);
+        AssetManager am_printer = new Printer("데스크톱_2", "PC-002", "PC", 2021, 3900000, 10000, true, 2, true);
+        am_computer.checkAsset();
+        am_printer.checkAsset();
+
+        ArrayList<AssetManager> ams = new ArrayList<>();
+        ams.add(am_computer);
+        ams.add(am_printer);
+
+        for(int i = 0; i < ams.size(); i++) {
+            AssetManager am = ams.get(i);
+            am.checkAsset();
+        }
+
+        //Asset: 상속 관계를 통해 사용할 수 있는 부모 클래스 자료형
+        Computer test_Computer = new Computer("데스크톱_1", "PC-001", "PC", 2025, 4500000, 15000, true, "cpu", 1, 1);
+        Printer test_Printer = new Printer("데스크톱_2", "PC-002", "PC", 2021, 3900000, 10000, true, 2, true);
+        assets.add(test_Computer);
+        assets.add(test_Printer);
+
         int menu_number;
 
         while(true) {
@@ -344,15 +365,7 @@ public class App {
         for(int i = 0; i < assets.size(); i++) {
             Asset a = assets.get(i);
 
-            System.out.println("장비 이름: " + a.getName());
-            System.out.println("자산 관리 번호: " + a.getCode());
-            System.out.println("장비 종류: " + a.getType());
-            
-            System.out.println("구매 년도: " + a.getPurchaseYear());
-            System.out.println("장비 가격: " + a.getPrice());
-            System.out.println("할인되는 가격: " + a.getDiscountPrice());
-
-            System.out.println("사용 가능 여부: " + a.isAvailable());
+            a.printInfo();
 
             System.out.println();
         }
