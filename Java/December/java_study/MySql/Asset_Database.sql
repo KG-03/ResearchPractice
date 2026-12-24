@@ -12,10 +12,6 @@ CREATE TABLE ASSET (
     is_available BOOLEAN
 );
 
--- 실습을 재시작할 때, 한 번만 다시 실행해야 하는 것들.
--- 현재 SQL 작업에서 사용할 데이터베이스를 지정. 따라서 연습할 때, 가장 먼제 실행해야 한다.
-USE asset_management;
-
 INSERT INTO ASSET (
     asset_id,
     asset_name,
@@ -37,6 +33,31 @@ VALUES (
     TRUE
 );
 
+INSERT INTO ASSET (
+    asset_id,
+    asset_name,
+    asset_code,
+    asset_type,
+    purchase_year,
+    price,
+    discount_price,
+    is_available
+)
+VALUES (
+    2,
+    'Samsung Monitor',
+    'MON-002',
+    'Monitor',
+    2025,
+    250000,
+    220000,
+    TRUE
+);
+
+-- 실습을 재시작할 때, 한 번만 다시 실행해야 하는 것들.
+-- 현재 SQL 작업에서 사용할 데이터베이스를 지정. 따라서 연습할 때, 가장 먼제 실행해야 한다.
+USE asset_management;
+
 -- 아래로는 원할 때마다 실행 가능.
 -- 테이블 구조 확인.
 DESCRIBE ASSET;
@@ -52,3 +73,18 @@ WHERE price > 200000;
 SELECT * FROM ASSET
 WHERE purchase_year = 2025
 AND price > 200000;
+
+-- 데이터 수정 (WHERE 미지정 시, 데이터 전체 변경)
+UPDATE ASSET
+SET price = 300000
+WHERE asset_id = 1
+
+UPDATE ASSET
+SET asset_name = "LG Monitor",
+    asset_type = "Display",
+    price = 350000
+WHERE asset_id = 1
+
+-- 데이터 삭제 (WHERE 미지정 시, 데이터 전체 삭제)
+DELETE FROM ASSET
+WHERE asset_id = 2;
