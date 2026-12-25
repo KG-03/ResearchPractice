@@ -88,3 +88,20 @@ WHERE asset_id = 1
 -- 데이터 삭제 (WHERE 미지정 시, 데이터 전체 삭제)
 DELETE FROM ASSET
 WHERE asset_id = 2;
+
+-- 데이터 정렬 (ASC: 오름차순(기본값, 생략 가능), DESC: 내림차순)
+SELECT * FROM ASSET
+ORDER BY purchase_year ASC;
+
+SELECT * FROM ASSET
+ORDER BY price DESC;
+
+-- LIMIT: 조회 결과 개수 제한
+SELECT * FROM ASSET
+ORDER BY price DESC
+LIMIT 1;
+
+SELECT * FROM ASSET
+WHERE purchase_year = 2025
+ORDER BY price DESC
+LIMIT 2;
