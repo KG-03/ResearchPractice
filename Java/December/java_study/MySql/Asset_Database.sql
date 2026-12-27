@@ -105,3 +105,22 @@ SELECT * FROM ASSET
 WHERE purchase_year = 2025
 ORDER BY price DESC
 LIMIT 2;
+
+-- LIKE: 특정 패턴과 일치하는 데이터 검색
+-- %: 임의의 문자열. 앞, 뒤에 모두 붙어서 사용. A%면 A로 시작하는 단어, %A면 A로 끝나는 단어, %A%면 A가 포함된 단어.
+SELECT * FROM ASSET
+WHERE asset_name LIKE "%Samsung%";
+
+-- IN: 여러 값 중 하나와 일치하는 데이터 검색
+-- WHERE asset = 'Monitor' OR asset_type = 'Display'; 와 같은 의미.
+SELECT * FROM ASSET
+WHERE asset_type IN ('Monitor', 'Display');
+
+-- BETWEEN: 특정 범위에 해당하는 데이터 검색
+SELECT * FROM ASSET
+WHERE price BETWEEN 200000 AND 300000;
+
+SELECT * FROM ASSET
+WHERE asset_type IN ('Monitor', 'Display')
+AND price BETWEEN 200000 AND 400000
+ORDER BY price DESC;
