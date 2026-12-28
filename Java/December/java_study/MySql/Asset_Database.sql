@@ -62,6 +62,10 @@ USE asset_management;
 -- 테이블 구조 확인.
 DESCRIBE ASSET;
 
+-- 일부 값만 확인하기
+SELECT asset_id, purchase_year, price FROM ASSET;
+
+
 SELECT * FROM ASSET
 WHERE purchase_year = 2025;
 
@@ -73,6 +77,7 @@ WHERE price > 200000;
 SELECT * FROM ASSET
 WHERE purchase_year = 2025
 AND price > 200000;
+
 
 -- 데이터 수정 (WHERE 미지정 시, 데이터 전체 변경)
 UPDATE ASSET
@@ -106,6 +111,7 @@ WHERE purchase_year = 2025
 ORDER BY price DESC
 LIMIT 2;
 
+
 -- LIKE: 특정 패턴과 일치하는 데이터 검색
 -- %: 임의의 문자열. 앞, 뒤에 모두 붙어서 사용. A%면 A로 시작하는 단어, %A면 A로 끝나는 단어, %A%면 A가 포함된 단어.
 SELECT * FROM ASSET
@@ -124,3 +130,22 @@ SELECT * FROM ASSET
 WHERE asset_type IN ('Monitor', 'Display')
 AND price BETWEEN 200000 AND 400000
 ORDER BY price DESC;
+
+
+-- COUNT(): 조건에 해당하는 데이터 개수 계산
+SELECT COUNT(*) FROM ASSET;
+
+-- SUM(): 특정 숫자 컬럼의 합계 계산
+SELECT SUM(price) FROM ASSET;
+
+-- AVG(): 특정 숫자 컬럼의 평균 계산
+SELECT AVG(price) FROM ASSET;
+
+-- MAX(): 특정 컬럼에서 가장 큰 값 반환
+SELECT MAX(price) FROM ASSET;
+
+-- MIN(): 특정 컬럼에서 가장 작은 값 반환
+SELECT MIN(price) FROM ASSET;
+
+SELECT SUM(price) FROM ASSET
+WHERE purchase_year = 2025;
