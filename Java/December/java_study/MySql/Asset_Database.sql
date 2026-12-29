@@ -106,6 +106,7 @@ SELECT * FROM ASSET
 ORDER BY price DESC
 LIMIT 1;
 
+-- 목표: 구매연도가 2025년인 자산만 조회하되, 가격이 높은 순서로 정렬하고 결과는 최대 2개까지만 표시해보기.
 SELECT * FROM ASSET
 WHERE purchase_year = 2025
 ORDER BY price DESC
@@ -126,6 +127,7 @@ WHERE asset_type IN ('Monitor', 'Display');
 SELECT * FROM ASSET
 WHERE price BETWEEN 200000 AND 300000;
 
+-- 목표: 1. 자산 종류가 Monitor 또는 Display / 2. 가격이 200,000원 이상 400,000원 이하 / 3. 가격이 높은 순서로 정렬
 SELECT * FROM ASSET
 WHERE asset_type IN ('Monitor', 'Display')
 AND price BETWEEN 200000 AND 400000
@@ -147,5 +149,31 @@ SELECT MAX(price) FROM ASSET;
 -- MIN(): 특정 컬럼에서 가장 작은 값 반환
 SELECT MIN(price) FROM ASSET;
 
+-- 목표: 구매연도가 2025년인 자산들의 가격 합계를 구해보기.
 SELECT SUM(price) FROM ASSET
 WHERE purchase_year = 2025;
+
+
+-- GROUP BY: 특정 컬럼의 값이 같은 데이터끼리 그룹으로 묶는 명령어
+-- ASSET의 데이터를 확인하고 asset_type으로 그룹화. asset_type과 개수를 표기
+SELECT asset_type, COUNT(*) FROM ASSET
+GROUP BY asset_type;
+
+SELECT asset_type, AVG(price) FROM ASSET
+GROUP BY asset_type;
+
+-- HAVING: GROUP BY로 그룹화한 뒤, 집계 결과를 기준으로 그룹을 필터링할 때 사용
+SELECT asset_type, AVG(price) FROM ASSET
+GROUP BY asset_type
+HAVING AVG(price) >= 300000;
+
+--목표: 구매연도가 2023년 이상인 자산을 대상으로, 자산 종류별 평균 가격을 구하고, 평균 가격이 300,000원 이상인 종류만 조회하되 평균 가격이 높은 순서로 정렬하기.
+SELECT asset_type, AVG(price) FROM ASSET
+WHERE purchase_year >= 2025
+GROUP BY asset_type
+HAVING AVG(price) >= 300000
+ORDER BY AVG(price) DESC;
+
+
+
+USE asset_management;
