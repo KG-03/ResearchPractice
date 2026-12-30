@@ -21,8 +21,7 @@ INSERT INTO ASSET (
     price,
     discount_price,
     is_available
-)
-VALUES (
+) VALUES (
     1,
     'Samsung Monitor',
     'MON-001',
@@ -42,8 +41,7 @@ INSERT INTO ASSET (
     price,
     discount_price,
     is_available
-)
-VALUES (
+) VALUES (
     2,
     'Samsung Monitor',
     'MON-002',
@@ -54,6 +52,34 @@ VALUES (
     TRUE
 );
 
+
+CREATE TABLE USERS (
+    user_id INT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    department VARCHAR(50)
+);
+
+INSERT INTO USERS (
+    user_id,
+    username,
+    department
+) VALUES (
+    1,
+    'Kim',
+    'IT'
+);
+
+INSERT INTO USERS (
+    user_id,
+    username,
+    department
+) VALUES (
+    2,
+    'Lee',
+    'HR'
+);
+
+
 -- 실습을 재시작할 때, 한 번만 다시 실행해야 하는 것들.
 -- 현재 SQL 작업에서 사용할 데이터베이스를 지정. 따라서 연습할 때, 가장 먼제 실행해야 한다.
 USE asset_management;
@@ -61,6 +87,7 @@ USE asset_management;
 -- 아래로는 원할 때마다 실행 가능.
 -- 테이블 구조 확인.
 DESCRIBE ASSET;
+DESCRIBE USERS;
 
 -- 일부 값만 확인하기
 SELECT asset_id, purchase_year, price FROM ASSET;
@@ -175,5 +202,37 @@ HAVING AVG(price) >= 300000
 ORDER BY AVG(price) DESC;
 
 
+-- ALTER TALBE ... ADD: 컬럼 추가
+ALTER TABLE ASSET
+ADD assigned_user_id INT;
 
+-- ADD CONSTRAINT: 제약조건 추가
+-- fk_asset_user: 외래키 제약조건 이름
+-- FOREIGN KEY (assigned_user_id): 외래키로 사용할 컬럼
+-- REFERENCES USERS(user_id): 참조할 테이블과 기본키
+ALTER TABLE ASSET
+ADD CONSTRAINT fk_asset_user
+FOREIGN KEY (assigned_user_id)
+REFERENCES USERS(user_id);
+
+-- 외래키 확인용
+SHOW CREATE TABLE ASSET;
+
+-- asset_id가 1인 장비를 Kim에게 배정.
+UPDATE ASSET
+SET assigned_user_id = 1
+WHERE asset_id = 1;
+
+    -- 위의 코드 실행 확인용
+    SELECT asset_id, asset_name, assigned_user_id FROM ASSET;
+
+-- FROM ASSET: 기준 테이블 지정
+-- INNER JOIN USERS: USERS 테이블 연결
+-- ON: 두 테이블을 연결할 조건 지정
+-- ASSET.assigned_user_id = USERS.user_id: 외래키와 기본키 연결
+SELECT ASSET.asset_id, ASSET.asset_name, USERS.username FROM ASSET INNER JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id;
+
+
+-- 실습을 재시작할 때, 한 번 실행할 것.
 USE asset_management;
