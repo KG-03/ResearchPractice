@@ -234,5 +234,24 @@ SELECT ASSET.asset_id, ASSET.asset_name, USERS.username FROM ASSET INNER JOIN US
 ON ASSET.assigned_user_id = USERS.user_id;
 
 
+-- LEFT JOIN: 왼쪽에 지정한 테이블의 데이터를 전체 유지, 오른쪽 테이블에서 일치하는 데이터만 가져오기
+SELECT ASSET.asset_id, ASSET.asset_name, USERS.username FROM ASSET LEFT JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id;
+
+-- IS NULL: 값이 비어 있는지 확인
+-- IS NOT NULL : 값이 비어 있지 않은지 확인
+-- = NULL: NULL 확인에 사용되지 않음!
+SELECT ASSET.asset_id, ASSET.asset_name, USERS.username FROM ASSET LEFT JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id
+WHERE ASSET.assigned_user_id IS NULL;
+
+SELECT ASSET.asset_id, ASSET.asset_name, USERS.department FROM ASSET INNER JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id
+WHERE USERS.department = 'IT';
+
+SELECT ASSET.asset_id, ASSET.asset_name, USERS.username, USERS.department FROM ASSET LEFT JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id;
+
+
 -- 실습을 재시작할 때, 한 번 실행할 것.
 USE asset_management;
