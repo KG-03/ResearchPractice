@@ -253,5 +253,19 @@ SELECT ASSET.asset_id, ASSET.asset_name, USERS.username, USERS.department FROM A
 ON ASSET.assigned_user_id = USERS.user_id;
 
 
+-- 목표: IT 부서 직원에게 배정된 장비의 이름과 가격, 담당자 이름을 조회하기
+SELECT ASSET.asset_name, ASSET.price, USERS.username FROM ASSET INNER JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id
+WHERE USERS.department = 'IT';
+
+-- 목표: asset_id가 2인 Samsung Monitor의 담당자를 Lee(user_id = 2)로 지정하기
+UPDATE ASSET
+SET assigned_user_id =2
+WHERE asset_id = 2;
+
+-- 목표: 모든 장비의 이름과 담당자 이름, 부서 조회하기
+SELECT ASSET.asset_name, USERS.username, USERS.department FROM ASSET INNER JOIN USERS
+ON ASSET.assigned_user_id = USERS.user_id;
+
 -- 실습을 재시작할 때, 한 번 실행할 것.
 USE asset_management;
